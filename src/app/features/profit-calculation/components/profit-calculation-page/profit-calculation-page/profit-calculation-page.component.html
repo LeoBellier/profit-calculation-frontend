@@ -1,0 +1,41 @@
+<div class="profit-page">
+  <aside class="sidebar">
+    <div class="brand">
+      <img
+        class="brand-logo"
+        src="assets/Dachser_Logo_2021.svg.png"
+        alt="DACHSER Intelligent Logistics logo" />
+    </div>
+
+    <nav class="navigation">
+      <button class="navigation-item active" type="button">
+        <span class="navigation-icon">◉</span>
+        <span>Calculate Profit</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="main-area">
+    <div class="shipment-row">
+      <span class="shipment-label">Shipment ID</span>
+      <span class="shipment-value">{{ selectedShipmentId }}</span>
+    </div>
+
+    <app-profit-calculation-form
+      [loading]="loading"
+      (calculate)="onCalculate($event)">
+    </app-profit-calculation-form>
+
+    @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (result) {
+      <app-profit-calculation-result
+        [result]="result">
+      </app-profit-calculation-result>
+    }
+  </main>
+</div>

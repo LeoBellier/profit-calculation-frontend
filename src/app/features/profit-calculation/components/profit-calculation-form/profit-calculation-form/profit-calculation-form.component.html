@@ -1,0 +1,61 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="calculation-form">
+  <div class="tracking-row">
+    <label for="trackingNumber">Shipment ID</label>
+
+    <input
+      id="trackingNumber"
+      type="text"
+      formControlName="trackingNumber"
+      placeholder="SHP-001" />
+  </div>
+
+  <fieldset class="income-outcome-box">
+    <legend>Income &amp; Outcome</legend>
+
+    <div class="form-grid">
+      <div class="income-column">
+        <div class="field-row">
+          <label for="income">Income</label>
+
+          <input
+            id="income"
+            type="number"
+            formControlName="income"
+            placeholder="230.5" />
+        </div>
+      </div>
+
+      <div class="costs-column">
+        <fieldset class="costs-box">
+          <legend>Costs</legend>
+
+          <div class="field-row">
+            <label for="cost">Cost</label>
+
+            <input
+              id="cost"
+              type="number"
+              formControlName="cost"
+              placeholder="200" />
+          </div>
+
+          <div class="field-row">
+            <label for="additionalCost">Additional Cost</label>
+
+            <input
+              id="additionalCost"
+              type="number"
+              formControlName="additionalCost"
+              placeholder="0" />
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="action-column">
+        <button type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? 'Calculating...' : 'Calculate' }}
+        </button>
+      </div>
+    </div>
+  </fieldset>
+</form>

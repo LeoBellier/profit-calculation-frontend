@@ -1,0 +1,93 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.result-section {
+  width: 100%;
+  max-width: 100%;
+  border: 2px solid #2b2b2b;
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.result-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+
+.result-table thead {
+  background: #d9d9d9;
+}
+
+.result-table th,
+.result-table td {
+  height: 32px;
+  padding: 6px 8px;
+  border-right: 2px solid #2b2b2b;
+  border-bottom: 1px solid #cfcfcf;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.result-table th:last-child,
+.result-table td:last-child {
+  border-right: none;
+}
+
+.result-table th {
+  font-weight: 800;
+}
+
+.result-table th {
+  display: table-cell;
+}
+
+.result-table th span:first-child {
+  float: left;
+}
+
+.sort-indicator {
+  float: right;
+  font-size: 9px;
+  line-height: 16px;
+}
+
+.result-table tbody tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+.profit-cell {
+  font-weight: 800;
+}
+
+.profit-cell.profit {
+  color: #145c2e;
+}
+
+.profit-cell.loss {
+  color: #b00020;
+}
+
+.profit-cell.break-even {
+  color: #555555;
+}
+
+.result-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 10px 8px;
+  background: #f7f7f7;
+  border-top: 2px solid #2b2b2b;
+  font-size: 12px;
+}

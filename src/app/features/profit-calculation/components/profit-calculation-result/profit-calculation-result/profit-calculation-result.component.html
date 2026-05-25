@@ -1,0 +1,59 @@
+<section class="result-section">
+  <table class="result-table">
+    <thead>
+      <tr>
+        <th>
+          <span>Income</span>
+          <span class="sort-indicator">▲</span>
+        </th>
+
+        <th>
+          <span>Total Costs</span>
+          <span class="sort-indicator">▲</span>
+        </th>
+
+        <th>
+          <span>Profit or Loss</span>
+          <span class="sort-indicator">▲</span>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>
+          {{ result.totalIncome | number:'1.2-2' }}
+        </td>
+
+        <td>
+          {{ result.totalCost | number:'1.2-2' }}
+        </td>
+
+        <td
+          class="profit-cell"
+          [class.loss]="result.resultType === 'LOSS'"
+          [class.profit]="result.resultType === 'PROFIT'"
+          [class.break-even]="result.resultType === 'BREAK_EVEN'">
+          {{ result.profitOrLoss | number:'1.2-2' }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="result-metadata">
+    <span>
+      <strong>Customer:</strong>
+      {{ result.customerName }}
+    </span>
+
+    <span>
+      <strong>Result:</strong>
+      {{ result.resultType }}
+    </span>
+
+    <span>
+      <strong>Currency:</strong>
+      {{ result.currency }}
+    </span>
+  </div>
+</section>
