@@ -1,27 +1,105 @@
-# ProfitCalculation
+# Profit Calculation Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.0.
+Angular frontend for the Profit Calculation technical assessment.
 
-## Development server
+The application allows the user to enter shipment income and cost data, send the calculation request to the backend, and display the calculated income, total costs and profit or loss.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Technologies
 
-## Code scaffolding
+- Angular 17.1.0
+- Node.js 21.0.0
+- Bootstrap 5.3.3
+- TypeScript
+- Reactive Forms
+- Angular HttpClient
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Requirements
 
-## Build
+Make sure you have installed:
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+node -v
+npm -v
+```
+Expected version:
+```
+Node.js 21.x
+How to Run
+```
+From the frontend project folder:
+```bash
+cd profit-calculation
+```
+Install dependencies:
+```bash
+npm install
+```
+Run the application:
+```bash
+npm start
+```
+Or:
+```bash
+ng serve
+```
+The frontend will start at:
+```http
+http://localhost:4200
+```
+## Backend Dependency
 
-## Running unit tests
+Before using the frontend, make sure the backend is running at:
+```http
+http://localhost:9000
+```
+The frontend calls the backend endpoint:
+```http
+POST http://localhost:9000/api/profit-calculations
+```
+## Main Screen
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+The application contains a Profit Calculation page with:
 
-## Running end-to-end tests
+- Shipment ID input
+- Income input
+- Cost input
+- Additional Cost input
+- Calculate button
+- Result table with:
+  - Income
+  - Total Costs
+  - Profit or Loss
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Example Input
+```
+Shipment ID: SHP-001
+Income: 230.5
+Cost: 200
+Additional Cost: 0
+```
 
-## Further help
+## Expected result:
+```
+Income: 230.50
+Total Costs: 200.00
+Profit or Loss: 30.50
+```
+Project Structure
+```
+src/app
+├── features
+│   └── profit-calculation
+│       ├── components
+│       │   ├── profit-calculation-form
+│       │   ├── profit-calculation-page
+│       │   └── profit-calculation-result
+│       ├── models
+│       └── services
+├── app.routes.ts
+└── app.config.ts
+```
+## Notes
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The frontend does not perform the profit calculation directly. It only collects user input, sends it to the backend, and displays the backend response.
+
+The backend owns the business logic and stores the calculation result.
