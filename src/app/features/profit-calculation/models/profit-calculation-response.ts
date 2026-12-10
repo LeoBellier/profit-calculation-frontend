@@ -2,7 +2,7 @@ export type ProfitResultType = 'PROFIT' | 'LOSS' | 'BREAK_EVEN';
 export interface ProfitCalculationResponse {
     calculationId: number;
     trackingNumber: string;
-    customerName: string;
+    customer: string;
     totalIncome: number;
     totalCost: number;
     profitOrLoss: number;
